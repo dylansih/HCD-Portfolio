@@ -54,15 +54,15 @@
       role: "Research lead", team: "3 designers, Stanford d.school", time: "Fall 2026",
       methods: "Interviews, synthesis, frameworks, insight, needs hierarchy, design principles, solutions",
       lede: "What freedom means to RV travelers, and what it tells Sunrise about reaching people earlier.", full: true },
-    { id: "santa-clara", h: 10, glyph: "heat", title: "Santa Clara County", status: "In progress",
+    { id: "santa-clara", h: 10, glyph: "heat", title: "Santa Clara County",
       thumb: "images/santa-clara/thumb.png", hero: "images/santa-clara/hero.png", heroFit: true, heroBg: "#ffffff", logo: true,
       heroAlt: "Santa Clara County Public Health logo",
       client: "Santa Clara County Department of Public Health",
       line: "Reducing deaths and hospitalizations during heat waves.",
       tags: ["Desk research", "Systems design"],
-      role: "Design lead", team: "3 designers, Stanford d.school", time: "Fall 2026, ongoing",
-      methods: "Interviews, synthesis, insight translation, prototyping, user testing",
-      lede: "How can we reduce deaths and hospitalizations in Santa Clara County during heat waves?" }
+      role: "Design lead", team: "3 designers, Stanford d.school", time: "Fall 2026",
+      methods: "Interviews, desk research, synthesis, insight translation, prototyping, user testing",
+      lede: "Who looks after the people who build our shelter from the heat? A study of outdoor construction workers in Santa Clara County.", full: true }
   ];
 
   /* Display order: most recent first, in-progress work at the top. */
@@ -323,12 +323,29 @@
     return { stop: function () { if (raf) cancelAnimationFrame(raf); raf = 0; if (ro) ro.disconnect(); } };
   }
 
+
+  /* ---------- Scaled embeds ----------
+     A wide prototype is rendered at its native size inside the laptop frame and
+     scaled down to fit, so it keeps its desktop layout at any panel width. */
+  var scaleObs = [];
+  function initScaleFrames(root) {
+    scaleObs.forEach(function (o) { o.disconnect(); });
+    scaleObs = [];
+    var els = root.querySelectorAll("[data-scale-frame]");
+    for (var i = 0; i < els.length; i++) (function (el) {
+      var native = +el.getAttribute("data-scale-frame") || 1024;
+      var fit = function () { el.style.setProperty("--s", (el.clientWidth / native).toFixed(4)); };
+      fit();
+      if (window.ResizeObserver) { var o = new ResizeObserver(fit); o.observe(el); scaleObs.push(o); }
+    })(els[i]);
+  }
+
   var reading = false;
   function route() {
     var p = byId(location.hash.slice(1));
     reading = !!p;
     document.body.classList.toggle("reading", reading);
-    if (p) { panel.innerHTML = caseHTML(p); setCurrent(p.id); active = p; reveal(panel); initClusters(panel); }
+    if (p) { panel.innerHTML = caseHTML(p); setCurrent(p.id); active = p; reveal(panel); initClusters(panel); initScaleFrames(panel); }
     else { initClusters(document.createElement('div')); panel.innerHTML = previewHTML(active); setCurrent(null); }
     peek.hidden = true;
     panel.scrollTop = 0;
