@@ -286,11 +286,12 @@ a { color: inherit; }
 .proto-copy { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding: 0 20px; }
 .proto-copy .label { flex-basis: 100%; }
 .proto-copy p { margin: 0; }
-/* The embedded page shows its phone frame at 521px+ wide, pinned 16px from the
-   left; offset the frame so the phone sits centered in the card. */
+/* The embedded page centers its phone frame when it's 521px+ wide (narrower, it
+   fills the box like a phone screen). At 720px tall it renders at 76% scale. */
 .proto { overflow: hidden; }
-.proto-frame { width: 521px; max-width: none; height: 820px; margin-left: calc(50% - 198px); border: 0; display: block; background: transparent; }
-@media (max-width: 1100px) { .proto-frame { width: 100%; margin-left: 0; height: 680px; border-radius: 12px; } .proto-copy { padding: 0 10px 12px; } }
+.proto-frame { width: 100%; height: 720px; border: 0; display: block; background: transparent; }
+@media (max-width: 1100px) { .proto-copy { padding: 0 10px 12px; } }
+@media (max-width: 620px) { .proto-frame { height: 640px; border-radius: 12px; } }
 
 /* ---------- Narrow screens ---------- */
 @media (max-width: 620px) {
