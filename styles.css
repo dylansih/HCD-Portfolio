@@ -173,6 +173,7 @@ a { color: inherit; }
 .ph-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .sec { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px 32px; border-top: 1px solid var(--line); padding-top: 22px; }
 .sec > h2 { margin: 3px 0 0; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+@media (max-width: 1100px) { .sec { grid-template-columns: minmax(0, 1fr); } }
 .body { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .body p { margin: 0; font-size: 17px; line-height: 1.55; max-width: 62ch; }
 .body h3 { margin: 0; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.15; font-weight: 500; letter-spacing: -.02em; max-width: 24ch; text-wrap: balance; }
@@ -252,10 +253,6 @@ a { color: inherit; }
 .findings li::before { content: counter(f, decimal-leading-zero); color: var(--ink-3); font-size: 14px; padding-top: 4px; font-variant-numeric: tabular-nums; }
 .two-things { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 520px; }
 .two-things span { background: var(--card); border-radius: 14px; padding: 26px 20px; text-align: center; font-size: 24px; font-weight: 500; }
-.evidence { columns: 3 220px; column-gap: 12px; }
-.evidence .note { break-inside: avoid; background: var(--card); border-radius: 12px; padding: 14px 16px; margin: 0 0 12px; font-size: 14.5px; line-height: 1.45; }
-.evidence .note b { font-weight: 500; display: block; font-size: 15.5px; }
-.evidence .note ul { margin: 6px 0 0; padding-left: 16px; color: var(--ink-2); }
 .mantras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
 .mantras li { background: var(--card); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
 .mantras .mantra-n { font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
@@ -270,6 +267,30 @@ a { color: inherit; }
 .sol .fig img { background: transparent; }
 .sol > div:first-child { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 @media (max-width: 900px) { .sol { grid-template-columns: minmax(0, 1fr); } }
+
+/* Analysis cluster: small blocks that repel each other; hovering one expands it */
+.cluster { position: relative; height: 470px; background: var(--card); border-radius: 16px; overflow: hidden; touch-action: manipulation; }
+.blk { position: absolute; left: 0; top: 0; margin: 0; padding: 0; border: 0; border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; text-align: left; cursor: default; overflow: hidden; will-change: transform, width, height; box-shadow: 0 1px 2px rgba(17, 17, 17, .06); }
+.blk-t { background: var(--ink); color: #fff; }
+.blk-s, .blk-f { position: absolute; inset: 0; padding: 8px 10px; transition: opacity .18s ease; }
+.blk-s { top: 50%; bottom: auto; transform: translateY(-50%); padding: 0 9px; font-size: 10.5px; line-height: 1.3; opacity: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.blk-f { white-space: normal; font-size: 15px; line-height: 1.45; opacity: 0; padding: 14px 16px; }
+.blk.open { z-index: 5; box-shadow: 0 10px 30px rgba(17, 17, 17, .16); }
+.blk.open .blk-s { opacity: 0; }
+.blk.open .blk-f { opacity: 1; transition-delay: .08s; }
+.blk:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.cluster-hint { margin-top: -6px; }
+@media (max-width: 620px) { .cluster { height: 580px; } .blk-s { font-size: 9.5px; padding: 0 7px; } }
+/* Embedded prototype */
+.proto { display: flex; flex-direction: column; gap: 4px; background: var(--card); border-radius: 16px; padding: 26px 8px 8px; }
+.proto-copy { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding: 0 20px; }
+.proto-copy .label { flex-basis: 100%; }
+.proto-copy p { margin: 0; }
+/* The embedded page shows its phone frame at 521px+ wide, pinned 16px from the
+   left; offset the frame so the phone sits centered in the card. */
+.proto { overflow: hidden; }
+.proto-frame { width: 521px; max-width: none; height: 820px; margin-left: calc(50% - 198px); border: 0; display: block; background: transparent; }
+@media (max-width: 1100px) { .proto-frame { width: 100%; margin-left: 0; height: 680px; border-radius: 12px; } .proto-copy { padding: 0 10px 12px; } }
 
 /* ---------- Narrow screens ---------- */
 @media (max-width: 620px) {

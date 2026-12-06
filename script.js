@@ -142,13 +142,194 @@
     for (var i = 0; i < els.length; i++) { els[i].classList.add("reveal"); io.observe(els[i]); }
   }
 
+
+  /* ---------- Analysis cluster ----------
+     Blocks repel each other and the walls so they spread evenly; a short-range
+     constraint keeps a gap between neighbors. Hovering (or focusing/tapping) a
+     block grows it to a readable card; the rest shrink a little and make room. */
+  var clusters = [];
+  function initClusters(root) {
+    clusters.forEach(function (c) { c.stop(); });
+    clusters = [];
+    var els = root.querySelectorAll("[data-cluster]");
+    for (var i = 0; i < els.length; i++) clusters.push(makeCluster(els[i]));
+  }
+  function makeCluster(box) {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var blks = [].slice.call(box.querySelectorAll(".blk"));
+    var GAP = 7, PAD = 10, R = 100, frames = 0, raf = 0, idle = 0, open = null, W = 0, H = 0, bw = 0, bh = 0;
+    var B = blks.map(function (el) { return { el: el, x: 0, y: 0, vx: 0, vy: 0, w: 0, h: 0, tw: 0, th: 0, fh: 0 }; });
+    function measure() {
+      W = box.clientWidth; H = box.clientHeight;
+      R = Math.sqrt(W * H / B.length) * 1.15;
+      bw = W < 520 ? Math.min(96, (W - 2 * PAD - 2 * GAP) / 3.5) : Math.max(84, Math.min(124, W / 6)); bh = W < 520 ? 38 : 46;
+      var fw = W < 560 ? W - 2 * PAD : Math.min(300, W - 2 * PAD);
+      var probe = document.createElement("div");
+      probe.className = "blk-f"; probe.style.cssText = "position:absolute;visibility:hidden;opacity:0;width:" + fw + "px;inset:auto";
+      box.appendChild(probe);
+      B.forEach(function (b) { probe.textContent = b.el.querySelector(".blk-f").textContent; b.fw = fw; b.fh = Math.min(H - 2 * PAD, probe.offsetHeight + 2); });
+      box.removeChild(probe);
+      // Resting label: the first three words if they fit, else two, else one.
+      var sp = document.createElement("span");
+      sp.className = "blk-s"; sp.style.cssText = "position:absolute;visibility:hidden;width:auto;left:0;right:auto";
+      box.appendChild(sp);
+      var room = bw - 2 * parseFloat(getComputedStyle(sp).paddingLeft) - 1;
+      B.forEach(function (b) {
+        var full = b.el.querySelector(".blk-f").textContent, words = full.split(/\s+/), label = full;
+        if (words.length > 3 || (sp.textContent = full, sp.offsetWidth - 2 * parseFloat(getComputedStyle(sp).paddingLeft) > room)) {
+          for (var k = Math.min(3, words.length); k >= 1; k--) {
+            label = words.slice(0, k).join(" ").replace(/[.,;:\u201d]+$/, "") + "\u2026";
+            sp.textContent = label;
+            if (sp.offsetWidth - 2 * parseFloat(getComputedStyle(sp).paddingLeft) <= room) break;
+          }
+        }
+        b.el.querySelector(".blk-s").textContent = label;
+      });
+      box.removeChild(sp);
+    }
+    function targets() {
+      var s = open ? 0.82 : 1;
+      B.forEach(function (b) {
+        if (b === open) { b.tw = b.fw; b.th = b.fh; } else { b.tw = bw * s; b.th = bh * s; }
+      });
+    }
+    function place() {
+      var cols = Math.max(1, Math.round(Math.sqrt(B.length * W / H))), rows = Math.ceil(B.length / cols);
+      B.forEach(function (b, i) {
+        var c = i % cols, r = Math.floor(i / cols);
+        b.x = (c + 0.5 + (r % 2 ? 0.25 : -0.25)) * W / cols + (Math.random() - 0.5) * 6;
+        b.y = (r + 0.5) * H / rows + (Math.random() - 0.5) * 6;
+        b.w = b.tw; b.h = b.th; b.vx = b.vy = 0;
+      });
+    }
+    function step() {
+      var n = B.length, i, j, a, b;
+      // Forces cool off after each interaction so the cluster comes to rest quickly.
+      var T = frames < 50 ? 1 : Math.max(0, 1 - (frames - 50) / 70);
+      for (i = 0; i < n; i++) { b = B[i]; b.w += (b.tw - b.w) * 0.22; b.h += (b.th - b.h) * 0.22; }
+      // Short-range repulsion (neighbors only, like a fluid rather than charges)
+      // spreads the blocks evenly instead of piling them against the walls.
+      for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+        a = B[i]; b = B[j];
+        var dx = (b.x - a.x) * 0.8, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+        if (d >= R) continue;
+        var f = 0.9 * T * (1 - d / R), fx = f * dx / d, fy = f * dy / d, ma = a === open ? 0 : 1, mb = b === open ? 0 : 1;
+        a.vx -= fx * ma; a.vy -= fy * ma; b.vx += fx * mb; b.vy += fy * mb;
+      }
+      for (i = 0; i < n; i++) {
+        b = B[i];
+        if (b === open) { b.vx = b.vy = 0; b.px = b.x; b.py = b.y; continue; }
+        var r2 = R / 2, l = b.x - b.w / 2 - PAD, rr = W - PAD - b.x - b.w / 2, tp = b.y - b.h / 2 - PAD, bt = H - PAD - b.y - b.h / 2;
+        if (l < r2) b.vx += 0.9 * T * (1 - Math.max(0, l) / r2);
+        if (rr < r2) b.vx -= 0.9 * T * (1 - Math.max(0, rr) / r2);
+        if (tp < r2) b.vy += 0.9 * T * (1 - Math.max(0, tp) / r2);
+        if (bt < r2) b.vy -= 0.9 * T * (1 - Math.max(0, bt) / r2);
+        b.vx *= 0.8; b.vy *= 0.8;
+        b.px = b.x; b.py = b.y;
+        b.x += b.vx; b.y += b.vy;
+      }
+      // Hard constraints: keep a gap between every pair and stay inside the box.
+      for (var it = 0; it < 10; it++) {
+        for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+          a = B[i]; b = B[j];
+          var sw = (a.w + b.w) / 2 + GAP, sh = (a.h + b.h) / 2 + GAP, dx = b.x - a.x, dy = b.y - a.y;
+          if (Math.abs(dx) >= sw || Math.abs(dy) >= sh) continue;
+          var wa = a === open ? 0 : 1, wb = b === open ? 0 : 1, t = wa + wb;
+          if (!t) continue;
+          // Four ways to separate (b right/left/below/above a). Take the shortest
+          // one that keeps both blocks inside the box, so nothing gets pinned
+          // against a wall or the open card.
+          var opts = [[sw - dx, 0], [-(sw + dx), 0], [0, sh - dy], [0, -(sh + dy)]], best = null, bestD = 1e9, any = null, anyD = 1e9;
+          for (var q = 0; q < 4; q++) {
+            var mx = opts[q][0], my = opts[q][1], d = Math.abs(mx) + Math.abs(my);
+            var nax = a.x - mx * wa / t, nay = a.y - my * wa / t, nbx = b.x + mx * wb / t, nby = b.y + my * wb / t;
+            var ok = nax >= PAD + a.w / 2 - 0.5 && nax <= W - PAD - a.w / 2 + 0.5 && nay >= PAD + a.h / 2 - 0.5 && nay <= H - PAD - a.h / 2 + 0.5 &&
+                     nbx >= PAD + b.w / 2 - 0.5 && nbx <= W - PAD - b.w / 2 + 0.5 && nby >= PAD + b.h / 2 - 0.5 && nby <= H - PAD - b.h / 2 + 0.5;
+            if (ok && d < bestD) { bestD = d; best = q; }
+            if (d < anyD) { anyD = d; any = q; }
+          }
+          var o = opts[best === null ? any : best];
+          a.x -= o[0] * wa / t; a.y -= o[1] * wa / t; b.x += o[0] * wb / t; b.y += o[1] * wb / t;
+        }
+        for (i = 0; i < n; i++) {
+          b = B[i];
+          b.x = Math.min(W - PAD - b.w / 2, Math.max(PAD + b.w / 2, b.x));
+          b.y = Math.min(H - PAD - b.h / 2, Math.max(PAD + b.h / 2, b.y));
+        }
+      }
+      // Velocity follows where the constraints actually let each block go,
+      // so pushing against a neighbor doesn't build up and keep it jittering.
+      for (i = 0; i < n; i++) { b = B[i]; if (b.px !== undefined) { b.vx = b.x - b.px; b.vy = b.y - b.py; if (Math.abs(b.vx) < 0.02) b.vx = 0; if (Math.abs(b.vy) < 0.02) b.vy = 0; } }
+      // Anything still jammed (e.g. a row pinned against a wall) gets a small
+      // nudge, mostly across the jam, so it can slip past its neighbors.
+      for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+        a = B[i]; b = B[j];
+        if (Math.abs(b.x - a.x) >= (a.w + b.w) / 2 + GAP - 0.5 || Math.abs(b.y - a.y) >= (a.h + b.h) / 2 + GAP - 0.5) continue;
+        var c = a === open ? b : b === open ? a : (Math.random() < 0.5 ? a : b);
+        if (c === open) continue;
+        var jx = c.x - (c === a ? b.x : a.x), jy = c.y - (c === a ? b.y : a.y);
+        c.vx += (jx >= 0 ? 1 : -1) * (0.6 + Math.random() * 1.2) * (Math.abs(jx) < Math.abs(jy) ? 1 : 0.3);
+        c.vy += (jy > 0 || (jy === 0 && Math.random() < 0.5) ? 1 : -1) * (0.6 + Math.random() * 1.2) * (Math.abs(jy) <= Math.abs(jx) ? 1 : 0.3);
+      }
+    }
+    function draw() {
+      B.forEach(function (b) {
+        b.el.style.width = b.w.toFixed(1) + "px"; b.el.style.height = b.h.toFixed(1) + "px";
+        b.el.style.transform = "translate(" + (b.x - b.w / 2).toFixed(1) + "px," + (b.y - b.h / 2).toFixed(1) + "px)";
+      });
+    }
+    function energy() {
+      var e = 0; B.forEach(function (b) { e += Math.abs(b.vx) + Math.abs(b.vy) + Math.abs(b.tw - b.w) + Math.abs(b.th - b.h); }); return e;
+    }
+    function frame() {
+      step(); draw();
+      if (energy() < 0.6) { if (++idle > 20) { raf = 0; return; } } else idle = 0;
+      if (++frames > 360) { raf = 0; return; }  // never animate for more than ~6s per interaction
+      raf = requestAnimationFrame(frame);
+    }
+    function kick() {
+      if (reduce) { for (var k = 0; k < 240; k++) { B.forEach(function (b) { b.w = b.tw; b.h = b.th; }); step(); } draw(); return; }
+      idle = 0; frames = 0; if (!raf) raf = requestAnimationFrame(frame);
+    }
+    function setOpen(b) {
+      if (open === b) return;
+      if (open) open.el.classList.remove("open");
+      open = b;
+      if (b) b.el.classList.add("open");
+      targets(); kick();
+    }
+    // Mouse: hover opens. Touch: tap opens, tap again (or tap elsewhere) closes. Keyboard: focus opens.
+    var lastDown = 0, lastType = "mouse";
+    box.addEventListener("pointerdown", function (e) {
+      lastDown = Date.now(); lastType = e.pointerType;
+      if (e.target === box) setOpen(null);
+    });
+    B.forEach(function (b) {
+      b.el.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") setOpen(b); });
+      b.el.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && open === b) setOpen(null); });
+      b.el.addEventListener("focus", function () { if (Date.now() - lastDown > 600) setOpen(b); });
+      b.el.addEventListener("blur", function () { if (open === b) setOpen(null); });
+      b.el.addEventListener("click", function () { setOpen(open === b && lastType !== "mouse" ? null : b); });
+    });
+    measure(); targets(); place();
+    for (var k = 0; k < 400; k++) step();
+    draw();
+    var ro = window.ResizeObserver ? new ResizeObserver(function () {
+      var w0 = W, h0 = H; measure(); targets();
+      if (w0 && (W !== w0 || H !== h0)) { B.forEach(function (b) { b.x *= W / w0; b.y *= H / h0; }); }
+      kick();
+    }) : null;
+    if (ro) ro.observe(box);
+    return { stop: function () { if (raf) cancelAnimationFrame(raf); raf = 0; if (ro) ro.disconnect(); } };
+  }
+
   var reading = false;
   function route() {
     var p = byId(location.hash.slice(1));
     reading = !!p;
     document.body.classList.toggle("reading", reading);
-    if (p) { panel.innerHTML = caseHTML(p); setCurrent(p.id); active = p; reveal(panel); }
-    else { panel.innerHTML = previewHTML(active); setCurrent(null); }
+    if (p) { panel.innerHTML = caseHTML(p); setCurrent(p.id); active = p; reveal(panel); initClusters(panel); }
+    else { initClusters(document.createElement('div')); panel.innerHTML = previewHTML(active); setCurrent(null); }
     peek.hidden = true;
     panel.scrollTop = 0;
     if (window.matchMedia("(max-width: 620px)").matches) window.scrollTo(0, 0);
