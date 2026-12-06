@@ -246,6 +246,31 @@ a { color: inherit; }
 .plain { margin: 0; padding-left: 20px; font-size: 17px; line-height: 1.55; max-width: 62ch; }
 @media (max-width: 620px) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+/* ---------- Sunrise components ---------- */
+.findings { margin: 0; padding-left: 0; list-style: none; counter-reset: f; display: flex; flex-direction: column; gap: 14px; max-width: 62ch; }
+.findings li { counter-increment: f; display: grid; grid-template-columns: 34px minmax(0, 1fr); font-size: 19px; line-height: 1.45; }
+.findings li::before { content: counter(f, decimal-leading-zero); color: var(--ink-3); font-size: 14px; padding-top: 4px; font-variant-numeric: tabular-nums; }
+.two-things { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 520px; }
+.two-things span { background: var(--card); border-radius: 14px; padding: 26px 20px; text-align: center; font-size: 24px; font-weight: 500; }
+.evidence { columns: 3 220px; column-gap: 12px; }
+.evidence .note { break-inside: avoid; background: var(--card); border-radius: 12px; padding: 14px 16px; margin: 0 0 12px; font-size: 14.5px; line-height: 1.45; }
+.evidence .note b { font-weight: 500; display: block; font-size: 15.5px; }
+.evidence .note ul { margin: 6px 0 0; padding-left: 16px; color: var(--ink-2); }
+.mantras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.mantras li { background: var(--card); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.mantras .mantra-n { font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.mantras p { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+.mantras strong { color: var(--ink); font-weight: 500; font-size: 17px; display: block; margin-bottom: 4px; }
+.fig.framework.wide a { max-width: none; }
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.principles > div { background: var(--card); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.principles ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.5; }
+.principles .label { color: var(--ink); }
+.sol { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.sol .fig img { background: transparent; }
+.sol > div:first-child { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+@media (max-width: 900px) { .sol { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- Narrow screens ---------- */
 @media (max-width: 620px) {
   html, body { height: auto; }
