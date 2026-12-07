@@ -134,7 +134,7 @@ a { color: inherit; }
 }
 
 /* Preview (no project open) */
-.preview { min-height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 24px; padding: 0 0 12px; }
+.preview { height: 100%; min-height: 420px; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 24px; padding: 0 0 12px; }
 .preview-tile {
   border-radius: 14px; min-height: 280px;
   background: hsl(var(--h) var(--tile-s) var(--tile-l));
@@ -195,7 +195,10 @@ a { color: inherit; }
 /* ---------- Case study media ---------- */
 .thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; display: block; }
 .preview-tile { overflow: hidden; }
-.preview-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* The image never sets the tile's height (a taller photo would push the title
+   and button below the fold); it fills whatever space the layout gives it. */
+.preview-tile { position: relative; }
+.preview-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .hero { margin: 0; }
 /* Logo covers: the mark sits centered on a light tile instead of filling it */
 .preview-tile.logo, .hero.logo { background: #fafafa; border-radius: 14px; }
