@@ -65,9 +65,11 @@
       lede: "Who looks after the people who build our shelter from the heat? A study of outdoor construction workers in Santa Clara County.", full: true }
   ];
 
-  /* Display order: most recent first, in-progress work at the top. */
+  /* Display order: finished projects first, most recent at the top; anything
+     still in progress sits at the bottom until it's done. Removing a project's
+     status moves it up into its chronological spot automatically. */
   var ORDER = ["sunrise", "santa-clara", "student-study", "larp", "give-and-grow", "whats-nest"];
-  P.sort(function (a, b) { return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); });
+  P.sort(function (a, b) { return (!!a.status - !!b.status) || (ORDER.indexOf(a.id) - ORDER.indexOf(b.id)); });
 
   var stack = document.getElementById("stack");
   var panel = document.getElementById("panel");
