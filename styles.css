@@ -346,7 +346,6 @@ sup { font-size: .62em; line-height: 0; color: var(--ink-3); margin-left: 1px; f
 .energy svg { width: 100%; height: auto; display: block; overflow: visible; }
 .svg-scroll { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
 @media (max-width: 620px) { .energy svg { min-width: 560px; } }
-.fig.narrow { max-width: 460px; }
 .energy .zone { fill: rgba(17, 17, 17, .045); rx: 10; }
 .energy .zone-k { font: 500 11px var(--sans); letter-spacing: .08em; fill: var(--ink-3); }
 .energy .axis0 { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 4; }
@@ -364,9 +363,6 @@ sup { font-size: .62em; line-height: 0; color: var(--ink-3); margin-left: 1px; f
 .energy.reveal:not(.in) .line:not(.faint) { stroke-dashoffset: 1400; }
 .energy .deficit { transition: opacity 1s ease 1.8s; }
 .energy.reveal:not(.in) .deficit { opacity: 0; }
-.fig-row.two-up { margin: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.fig-row.two-up { align-items: center; }
-.fig-row.two-up img { background: #fff; }
 .equity { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .eq { background: var(--card); border-radius: 14px; padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .eq b { font-size: 16.5px; font-weight: 500; line-height: 1.35; }
@@ -395,7 +391,7 @@ sup { font-size: .62em; line-height: 0; color: var(--ink-3); margin-left: 1px; f
 .laptop-base { height: 14px; margin: 0 -4%; background: linear-gradient(#d9d9d9, #b8b8b8); border-radius: 0 0 14px 14px; position: relative; }
 .laptop-base::before { content: ""; position: absolute; left: 50%; top: 0; width: 18%; margin-left: -9%; height: 6px; background: #a9a9a9; border-radius: 0 0 8px 8px; }
 .laptop-stills { display: none; }
-@media (max-width: 620px) { .laptop { display: none; } .laptop-stills { display: grid; gap: 12px; } .costs, .steps { grid-template-columns: minmax(0, 1fr); } .fig-row.two-up { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 620px) { .laptop { display: none; } .laptop-stills { display: grid; gap: 12px; } .costs, .steps { grid-template-columns: minmax(0, 1fr); } }
 .uses { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
 .uses span { font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .evidence-list { display: flex; flex-direction: column; gap: 10px; }
