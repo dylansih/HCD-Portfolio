@@ -28,7 +28,7 @@
       methods: "Interviews, clustering, empathy map, 2x2s, journey map, prototype tests",
       lede: "For new empty nesters, belonging didn't come from meeting more people. It came from having someone to care for.", full: true },
     { id: "larp", h: 152, glyph: "shield", title: "Moccasins: LARP",
-      thumb: "images/larp/thumb.jpg?v=202612061644", hero: "images/larp/hero.jpg?v=202612061644",
+      thumb: "images/larp/thumb.jpg?v=202612061644", hero: "images/larp/hero-full.jpg?v=202612061645", pageHero: "images/larp/hero.jpg?v=202612061645", pageHeroAlt: "A homemade foam sword resting on a purple team vest on park grass at golden hour",
       heroAlt: "A homemade foam sword resting on a purple team vest on park grass at golden hour",
       client: "Stanford d.school",
       line: "Immersion with a live-action role-play community.",
