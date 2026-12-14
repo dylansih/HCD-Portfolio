@@ -61,7 +61,7 @@
       line: "Reducing deaths and hospitalizations during heat waves.",
       tags: ["Desk research", "Systems design"],
       role: "Research lead", team: "3 designers, Stanford d.school", time: "Fall 2026",
-      methods: "Interviews, desk research, synthesis, insight translation, prototyping, user testing",
+      methods: "Interviews, desk research, stakeholder map, service design blueprint, synthesis, prototyping, user testing",
       lede: "Who looks after the people who build our shelter from the heat? A study of outdoor construction workers in Santa Clara County.", full: true }
   ];
 
