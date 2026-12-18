@@ -5,6 +5,8 @@
     shield: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M24 6l15 5v12c0 9-6 15-15 19-9-4-15-10-15-19V11z"/><path d="M24 14v20M16 23h16"/></svg>',
     grid: '<svg viewBox="0 0 48 48" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="3.5"/><circle cx="24" cy="12" r="3.5"/><circle cx="36" cy="12" r="3.5"/><circle cx="12" cy="24" r="3.5"/><circle cx="24" cy="24" r="5.5"/><circle cx="36" cy="24" r="3.5"/><circle cx="12" cy="36" r="3.5"/><circle cx="24" cy="36" r="3.5"/><circle cx="36" cy="36" r="3.5"/></svg>',
     heat: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 27V11a4 4 0 0 1 8 0v16a8 8 0 1 1-8 0z"/><path d="M24 18v14"/><circle cx="24" cy="34" r="2.5" fill="currentColor" stroke="none"/><path d="M35 12h5M35 19h5M35 26h5"/></svg>',
+    cube: '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#7c7c7c" stroke="#7c7c7c" stroke-width="0.25" stroke-linejoin="round" d="M24.0,7.0 38.7,15.5 24.0,24.0 9.3,15.5Z"/><path fill="#5a5a5a" stroke="#5a5a5a" stroke-width="0.25" stroke-linejoin="round" d="M9.3,15.5 24.0,24.0 24.0,41.0 9.3,32.5Z"/><path fill="#3c3c3c" stroke="#3c3c3c" stroke-width="0.25" stroke-linejoin="round" d="M24.0,24.0 38.7,15.5 38.7,32.5 24.0,41.0Z"/></svg>',
+    cubes: '<svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path fill="#7c7c7c" stroke="#7c7c7c" stroke-width="1.67" stroke-linejoin="round" d="M600.0,300.0 729.9,375.0 600.0,450.0 470.1,375.0Z"/><path fill="#5a5a5a" stroke="#5a5a5a" stroke-width="1.67" stroke-linejoin="round" d="M470.1,375.0 600.0,450.0 600.0,600.0 470.1,525.0Z"/><path fill="#3c3c3c" stroke="#3c3c3c" stroke-width="1.67" stroke-linejoin="round" d="M600.0,450.0 729.9,375.0 729.9,525.0 600.0,600.0Z"/><path fill="#7c7c7c" stroke="#7c7c7c" stroke-width="0.56" stroke-linejoin="round" d="M140.0,70.0 183.3,95.0 140.0,120.0 96.7,95.0Z"/><path fill="#5a5a5a" stroke="#5a5a5a" stroke-width="0.56" stroke-linejoin="round" d="M96.7,95.0 140.0,120.0 140.0,170.0 96.7,145.0Z"/><path fill="#3c3c3c" stroke="#3c3c3c" stroke-width="0.56" stroke-linejoin="round" d="M140.0,120.0 183.3,95.0 183.3,145.0 140.0,170.0Z"/><path fill="#7c7c7c" stroke="#7c7c7c" stroke-width="0.67" stroke-linejoin="round" d="M350.0,155.0 402.0,185.0 350.0,215.0 298.0,185.0Z"/><path fill="#5a5a5a" stroke="#5a5a5a" stroke-width="0.67" stroke-linejoin="round" d="M298.0,185.0 350.0,215.0 350.0,275.0 298.0,245.0Z"/><path fill="#3c3c3c" stroke="#3c3c3c" stroke-width="0.67" stroke-linejoin="round" d="M350.0,215.0 402.0,185.0 402.0,245.0 350.0,275.0Z"/><path fill="#7c7c7c" stroke="#7c7c7c" stroke-width="0.60" stroke-linejoin="round" d="M560.0,56.0 606.8,83.0 560.0,110.0 513.2,83.0Z"/><path fill="#5a5a5a" stroke="#5a5a5a" stroke-width="0.60" stroke-linejoin="round" d="M513.2,83.0 560.0,110.0 560.0,164.0 513.2,137.0Z"/><path fill="#3c3c3c" stroke="#3c3c3c" stroke-width="0.60" stroke-linejoin="round" d="M560.0,110.0 606.8,83.0 606.8,137.0 560.0,164.0Z"/><path fill="#7c7c7c" stroke="#7c7c7c" stroke-width="0.64" stroke-linejoin="round" d="M800.0,72.0 850.2,101.0 800.0,130.0 749.8,101.0Z"/><path fill="#5a5a5a" stroke="#5a5a5a" stroke-width="0.64" stroke-linejoin="round" d="M749.8,101.0 800.0,130.0 800.0,188.0 749.8,159.0Z"/><path fill="#3c3c3c" stroke="#3c3c3c" stroke-width="0.64" stroke-linejoin="round" d="M800.0,130.0 850.2,101.0 850.2,159.0 800.0,188.0Z"/><path fill="#7c7c7c" stroke="#7c7c7c" stroke-width="0.76" stroke-linejoin="round" d="M1040.0,132.0 1098.9,166.0 1040.0,200.0 981.1,166.0Z"/><path fill="#5a5a5a" stroke="#5a5a5a" stroke-width="0.76" stroke-linejoin="round" d="M981.1,166.0 1040.0,200.0 1040.0,268.0 981.1,234.0Z"/><path fill="#3c3c3c" stroke="#3c3c3c" stroke-width="0.76" stroke-linejoin="round" d="M1040.0,200.0 1098.9,166.0 1098.9,234.0 1040.0,268.0Z"/><path fill="#7c7c7c" stroke="#7c7c7c" stroke-width="0.80" stroke-linejoin="round" d="M120.0,378.0 182.4,414.0 120.0,450.0 57.6,414.0Z"/><path fill="#5a5a5a" stroke="#5a5a5a" stroke-width="0.80" stroke-linejoin="round" d="M57.6,414.0 120.0,450.0 120.0,522.0 57.6,486.0Z"/><path fill="#3c3c3c" stroke="#3c3c3c" stroke-width="0.80" stroke-linejoin="round" d="M120.0,450.0 182.4,414.0 182.4,486.0 120.0,522.0Z"/><path fill="#7c7c7c" stroke="#7c7c7c" stroke-width="0.67" stroke-linejoin="round" d="M320.0,540.0 372.0,570.0 320.0,600.0 268.0,570.0Z"/><path fill="#5a5a5a" stroke="#5a5a5a" stroke-width="0.67" stroke-linejoin="round" d="M268.0,570.0 320.0,600.0 320.0,660.0 268.0,630.0Z"/><path fill="#3c3c3c" stroke="#3c3c3c" stroke-width="0.67" stroke-linejoin="round" d="M320.0,600.0 372.0,570.0 372.0,630.0 320.0,660.0Z"/><path fill="#7c7c7c" stroke="#7c7c7c" stroke-width="0.87" stroke-linejoin="round" d="M900.0,392.0 967.5,431.0 900.0,470.0 832.5,431.0Z"/><path fill="#5a5a5a" stroke="#5a5a5a" stroke-width="0.87" stroke-linejoin="round" d="M832.5,431.0 900.0,470.0 900.0,548.0 832.5,509.0Z"/><path fill="#3c3c3c" stroke="#3c3c3c" stroke-width="0.87" stroke-linejoin="round" d="M900.0,470.0 967.5,431.0 967.5,509.0 900.0,548.0Z"/><path fill="#7c7c7c" stroke="#7c7c7c" stroke-width="0.56" stroke-linejoin="round" d="M1090.0,380.0 1133.3,405.0 1090.0,430.0 1046.7,405.0Z"/><path fill="#5a5a5a" stroke="#5a5a5a" stroke-width="0.56" stroke-linejoin="round" d="M1046.7,405.0 1090.0,430.0 1090.0,480.0 1046.7,455.0Z"/><path fill="#3c3c3c" stroke="#3c3c3c" stroke-width="0.56" stroke-linejoin="round" d="M1090.0,430.0 1133.3,405.0 1133.3,455.0 1090.0,480.0Z"/><path fill="#7c7c7c" stroke="#7c7c7c" stroke-width="0.56" stroke-linejoin="round" d="M160.0,740.0 203.3,765.0 160.0,790.0 116.7,765.0Z"/><path fill="#5a5a5a" stroke="#5a5a5a" stroke-width="0.56" stroke-linejoin="round" d="M116.7,765.0 160.0,790.0 160.0,840.0 116.7,815.0Z"/><path fill="#3c3c3c" stroke="#3c3c3c" stroke-width="0.56" stroke-linejoin="round" d="M160.0,790.0 203.3,765.0 203.3,815.0 160.0,840.0Z"/><path fill="#7c7c7c" stroke="#7c7c7c" stroke-width="0.62" stroke-linejoin="round" d="M470.0,734.0 518.5,762.0 470.0,790.0 421.5,762.0Z"/><path fill="#5a5a5a" stroke="#5a5a5a" stroke-width="0.62" stroke-linejoin="round" d="M421.5,762.0 470.0,790.0 470.0,846.0 421.5,818.0Z"/><path fill="#3c3c3c" stroke="#3c3c3c" stroke-width="0.62" stroke-linejoin="round" d="M470.0,790.0 518.5,762.0 518.5,818.0 470.0,846.0Z"/><path fill="#7c7c7c" stroke="#7c7c7c" stroke-width="0.56" stroke-linejoin="round" d="M740.0,730.0 783.3,755.0 740.0,780.0 696.7,755.0Z"/><path fill="#5a5a5a" stroke="#5a5a5a" stroke-width="0.56" stroke-linejoin="round" d="M696.7,755.0 740.0,780.0 740.0,830.0 696.7,805.0Z"/><path fill="#3c3c3c" stroke="#3c3c3c" stroke-width="0.56" stroke-linejoin="round" d="M740.0,780.0 783.3,755.0 783.3,805.0 740.0,830.0Z"/><path fill="#7c7c7c" stroke="#7c7c7c" stroke-width="0.71" stroke-linejoin="round" d="M990.0,656.0 1045.4,688.0 990.0,720.0 934.6,688.0Z"/><path fill="#5a5a5a" stroke="#5a5a5a" stroke-width="0.71" stroke-linejoin="round" d="M934.6,688.0 990.0,720.0 990.0,784.0 934.6,752.0Z"/><path fill="#3c3c3c" stroke="#3c3c3c" stroke-width="0.71" stroke-linejoin="round" d="M990.0,720.0 1045.4,688.0 1045.4,752.0 990.0,784.0Z"/></svg>',
     sun: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 32a12 12 0 0 1 24 0"/><path d="M5 32h38M11 39h26"/><path d="M24 8v6M8.5 16.5l4 4M39.5 16.5l-4 4"/></svg>'
   };
 
@@ -62,14 +64,19 @@
       tags: ["Desk research", "Systems design"],
       role: "Research lead", team: "3 designers, Stanford d.school", time: "Fall 2026",
       methods: "Interviews, desk research, stakeholder map, service design blueprint, synthesis, prototyping, user testing",
-      lede: "Who looks after the people who build our shelter from the heat? A study of outdoor construction workers in Santa Clara County.", full: true }
+      lede: "Who looks after the people who build our shelter from the heat? A study of outdoor construction workers in Santa Clara County.", full: true },
+    /* Not a case study: a link out to the physical design portfolio. Always last. */
+    { id: "physical", ext: "https://dylansih.com", h: 0, glyph: "cube", heroGlyph: "cubes", title: "Physical Design Portfolio",
+      client: "dylansih.com",
+      line: "Product design, fabrication and architectural work." }
   ];
 
   /* Display order: finished projects first, most recent at the top; anything
      still in progress sits at the bottom until it's done. Removing a project's
      status moves it up into its chronological spot automatically. */
   var ORDER = ["sunrise", "santa-clara", "student-study", "larp", "give-and-grow", "whats-nest"];
-  P.sort(function (a, b) { return (!!a.status - !!b.status) || (ORDER.indexOf(a.id) - ORDER.indexOf(b.id)); });
+  P.sort(function (a, b) { return (!!a.ext - !!b.ext) || (!!a.status - !!b.status) || (ORDER.indexOf(a.id) - ORDER.indexOf(b.id)); });
+  var CASES = P.filter(function (p) { return !p.ext; });
 
   var stack = document.getElementById("stack");
   var panel = document.getElementById("panel");
@@ -77,15 +84,21 @@
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   function byId(id) { for (var i = 0; i < P.length; i++) if (P[i].id === id) return P[i]; return null; }
 
-  document.getElementById("count").textContent = P.length;
+  document.getElementById("count").textContent = CASES.length;
   stack.innerHTML = P.map(function (p, i) {
-    return '<li><a class="card" href="#' + p.id + '" data-id="' + p.id + '" style="--i:' + i + ';--h:' + p.h + '">' +
-      '<span class="thumb' + (p.logo ? " logo" : "") + (p.pixel ? " pixel" : "") + '">' + (p.thumb ? '<img src="' + p.thumb + '" alt="">' : G[p.glyph]) + '</span>' +
+    var href = p.ext ? p.ext + '" target="_blank" rel="noopener' : '#' + p.id;
+    return '<li><a class="card' + (p.ext ? " ext" : "") + '" href="' + href + '" data-id="' + p.id + '" style="--i:' + i + ';--h:' + p.h + '">' +
+      '<span class="thumb' + (p.logo ? " logo" : "") + (p.pixel ? " pixel" : "") + (p.ext ? " cube" : "") + '">' + (p.thumb ? '<img src="' + p.thumb + '" alt="">' : G[p.glyph]) + '</span>' +
       '<span style="min-width:0"><span class="card-title">' + esc(p.title) + '</span>' +
       '<span class="card-line">' + (p.status ? '<span class="status">' + p.status + '</span> · ' : '') + esc(p.line) + '</span></span></a></li>';
   }).join("");
 
   function previewHTML(p) {
+    if (p.ext) return '<div class="preview">' +
+      '<div class="preview-tile cubes">' + G[p.heroGlyph] + '</div>' +
+      '<div class="preview-text"><div><span class="label">' + esc(p.client) + '</span>' +
+      '<h2>' + esc(p.title) + '</h2><p>' + esc(p.line) + '</p></div>' +
+      '<a class="open" href="' + p.ext + '" target="_blank" rel="noopener">View Work <span aria-hidden="true">↗</span></a></div></div>';
     return '<div class="preview" style="--h:' + p.h + '">' +
       '<div class="preview-tile' + (p.heroFit ? " fit" : "") + (p.pixel ? " pixel" : "") + '"' + (p.heroBg ? ' style="--fitbg:' + p.heroBg + '"' : '') + '>' + (p.hero ? '<img src="' + p.hero + '" alt="' + esc(p.heroAlt || "") + '">' : G[p.glyph]) + '</div>' +
       '<div class="preview-text"><div><span class="label">' + esc(p.client) + '</span>' +
@@ -95,7 +108,7 @@
 
   var TEMPLATE_SECTIONS = ["Context and user group", "Research", "Synthesis", "Insight", "Needs", "Solution, prototyping and result, where they apply"];
   function caseHTML(p) {
-    var idx = P.indexOf(p), next = P[(idx + 1) % P.length];
+    var idx = CASES.indexOf(p), next = CASES[(idx + 1) % CASES.length];
     var body;
     if (p.full) {
       body = document.getElementById("tpl-" + p.id).innerHTML;
@@ -345,6 +358,7 @@
   var reading = false;
   function route() {
     var p = byId(location.hash.slice(1));
+    if (p && p.ext) p = null;
     reading = !!p;
     document.body.classList.toggle("reading", reading);
     if (p) { panel.innerHTML = caseHTML(p); setCurrent(p.id); active = p; reveal(panel); initClusters(panel); initScaleFrames(panel); }

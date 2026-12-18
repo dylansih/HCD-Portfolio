@@ -470,6 +470,12 @@ sup { font-size: .62em; line-height: 0; color: var(--ink-3); margin-left: 1px; f
 .lg-hes { height: 0 !important; border-top: 2px dashed var(--heat); border-radius: 0 !important; }
 .lg-home { background: var(--heat-soft); border: 1.4px dashed var(--heat); }
 
+/* Link-out card: physical design portfolio */
+.thumb.cube { background: #fff; }
+.thumb.cube svg { width: 38px; height: 38px; }
+.preview-tile.cubes { background: #fff; }
+.preview-tile.cubes svg { position: absolute; inset: 6%; width: 88%; height: 88%; }
+
 /* ---------- Narrow screens ---------- */
 @media (max-width: 620px) {
   html, body { height: auto; }
